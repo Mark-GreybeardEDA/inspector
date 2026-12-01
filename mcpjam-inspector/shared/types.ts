@@ -506,6 +506,13 @@ export enum Model {
   DEEPSEEK_CHAT = "deepseek-chat",
   DEEPSEEK_REASONER = "deepseek-reasoner",
   // Google Gemini models
+  GEMINI_4_CARBON = "gemini-4-carbon",
+  GEMINI_4_ARGON = "gemini-4-argon",
+  GEMINI_4_NEON = "gemini-4-neon",
+  GEMINI_4_HYDROGEN = "gemini-4-hydrogen",
+  GEMINI_3_8_FLASH = "gemini-3.8-flash",
+  GEMINI_3_1_PRO_PREVIEW = "gemini-3.1-pro-preview",
+  GEMINI_3_5_FLASH_LITE = "gemini-3.5-flash-lite",
   GEMINI_2_5_PRO = "gemini-2.5-pro",
   GEMINI_2_5_FLASH = "gemini-2.5-flash",
   GEMINI_2_0_FLASH_EXP = "gemini-2.0-flash-exp",
@@ -735,6 +742,48 @@ export const SUPPORTED_MODELS: ModelDefinition[] = [
     contextLength: 128000,
   },
   // Google Gemini models (latest first)
+  {
+    id: Model.GEMINI_4_CARBON,
+    name: "Gemini 4 Carbon",
+    provider: "google",
+    contextLength: 1048576,
+  },
+  {
+    id: Model.GEMINI_4_ARGON,
+    name: "Gemini 4 Argon",
+    provider: "google",
+    contextLength: 1048576,
+  },
+  {
+    id: Model.GEMINI_4_NEON,
+    name: "Gemini 4 Neon",
+    provider: "google",
+    contextLength: 1048576,
+  },
+  {
+    id: Model.GEMINI_4_HYDROGEN,
+    name: "Gemini 4 Hydrogen",
+    provider: "google",
+    contextLength: 1048576,
+  },
+  {
+    id: Model.GEMINI_3_8_FLASH,
+    name: "Gemini 3.8 Flash",
+    provider: "google",
+    contextLength: 1048576,
+  },
+  {
+    id: Model.GEMINI_3_1_PRO_PREVIEW,
+    name: "Gemini 3.1 Pro Preview",
+    provider: "google",
+    contextLength: 1048576,
+  },
+  {
+    id: Model.GEMINI_3_5_FLASH_LITE,
+    name: "Gemini 3.5 Flash Lite",
+    provider: "google",
+    contextLength: 1048576,
+  },
   {
     id: Model.GEMINI_2_5_PRO,
     name: "Gemini 2.5 Pro",

@@ -206,6 +206,43 @@ const GOOGLE_HOSTED = `${GOOGLE_VERBATIM}; canonical spelling from hosted-model-
 
 export const GOOGLE_NATIVE_MODEL_IDS: readonly NativeModelIdMapping[] = [
   {
+    canonicalId: "google/gemini-3.8-flash",
+    nativeId: "gemini-3.8-flash",
+    evidence: GOOGLE_HOSTED,
+  },
+  {
+    canonicalId: "google/gemini-3.1-pro-preview",
+    nativeId: "gemini-3.1-pro-preview",
+    evidence: GOOGLE_HOSTED,
+  },
+  {
+    canonicalId: "google/gemini-3.5-flash-lite",
+    nativeId: "gemini-3.5-flash-lite",
+    evidence: GOOGLE_HOSTED,
+  },
+  // Gemini 4 is not in the hosted catalog; canonical spelling follows its
+  // siblings. Native ids as Google's model list reports them.
+  {
+    canonicalId: "google/gemini-4-carbon",
+    nativeId: "gemini-4-carbon",
+    evidence: GOOGLE_VERBATIM,
+  },
+  {
+    canonicalId: "google/gemini-4-argon",
+    nativeId: "gemini-4-argon",
+    evidence: GOOGLE_VERBATIM,
+  },
+  {
+    canonicalId: "google/gemini-4-neon",
+    nativeId: "gemini-4-neon",
+    evidence: GOOGLE_VERBATIM,
+  },
+  {
+    canonicalId: "google/gemini-4-hydrogen",
+    nativeId: "gemini-4-hydrogen",
+    evidence: GOOGLE_VERBATIM,
+  },
+  {
     canonicalId: "google/gemini-2.5-pro",
     nativeId: "gemini-2.5-pro",
     evidence: GOOGLE_HOSTED,
