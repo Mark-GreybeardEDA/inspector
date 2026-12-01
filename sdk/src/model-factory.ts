@@ -28,6 +28,9 @@ import {
   MCPJAM_PROXY_PLACEHOLDER_ORIGIN,
 } from "./mcpjam-model-lease.js";
 import { anthropicNativeModelId } from "./model-native-ids.js";
+import { withOpenAICompatibleRepairs } from "./openai-compatible-fetch.js";
+
+export { withOpenAICompatibleRepairs };
 
 export {
   ANTHROPIC_NATIVE_MODEL_IDS,
@@ -295,6 +298,7 @@ function createModelFromCustomProvider(
       const openai = createOpenAI({
         apiKey,
         baseURL: customProvider.baseUrl,
+        fetch: withOpenAICompatibleRepairs(),
       });
       // Use .chat() for providers that need Chat Completions API (like LiteLLM)
       return customProvider.useChatCompletions
@@ -779,7 +783,11 @@ export function buildOrgModelFromResolvedConfig(
         ...endpointFetch,
       })(resolvedModelId) as unknown as LanguageModel;
     }
-    const openai = createOpenAI({ apiKey, baseURL: baseUrl, ...endpointFetch });
+    const openai = createOpenAI({
+      apiKey,
+      baseURL: baseUrl,
+      fetch: withOpenAICompatibleRepairs(options.fetch),
+    });
     return openai.chat(resolvedModelId);
   }
 

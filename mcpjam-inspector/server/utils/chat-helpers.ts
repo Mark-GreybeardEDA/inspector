@@ -12,6 +12,7 @@ import { createXai } from "@ai-sdk/xai";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { createOllama } from "ollama-ai-provider-v2";
 import type { ModelMessage } from "@ai-sdk/provider-utils";
+import { withOpenAICompatibleRepairs } from "@mcpjam/sdk/model-factory";
 import {
   isChatGPTAppTool,
   isMcpAppTool,
@@ -163,7 +164,7 @@ export const createLlmModel = (
       return createOpenAI({
         apiKey: resolvedApiKey,
         baseURL: cp.baseUrl,
-        fetch: guardedFetch,
+        fetch: withOpenAICompatibleRepairs(guardedFetch),
       }).chat(rawModelId);
     }
     default:

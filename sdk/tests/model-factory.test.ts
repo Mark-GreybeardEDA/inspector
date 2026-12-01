@@ -579,6 +579,7 @@ describe("model-factory", () => {
         expect(createOpenAI).toHaveBeenCalledWith({
           apiKey: "test-api-key",
           baseURL: "http://localhost:4000",
+          fetch: expect.any(Function),
         });
       });
 
@@ -601,6 +602,7 @@ describe("model-factory", () => {
         expect(createOpenAI).toHaveBeenCalledWith({
           apiKey: "test-api-key",
           baseURL: "http://litellm.local:8080",
+          fetch: expect.any(Function),
         });
       });
 
@@ -627,6 +629,7 @@ describe("model-factory", () => {
         expect(createOpenAI).toHaveBeenCalledWith({
           apiKey: "env-api-key",
           baseURL: "http://localhost:4000",
+          fetch: expect.any(Function),
         });
 
         process.env.LITELLM_API_KEY = originalEnv;
@@ -982,6 +985,7 @@ describe("buildOrgModelFromResolvedConfig", () => {
     expect(createOpenAI).toHaveBeenCalledWith({
       apiKey: "key",
       baseURL: "http://my-provider.local",
+      fetch: expect.any(Function),
     });
   });
 
